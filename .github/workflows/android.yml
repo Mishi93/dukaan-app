@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: dukaan-app-main/Downloads/dukaan-app/dukaan-app
+        working-directory: Downloads/dukaan-app/dukaan-app
     steps:
       - uses: actions/checkout@v4
 
@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: dukaan-app-main/Downloads/dukaan-app/dukaan-app/package-lock.json
+          cache-dependency-path: Downloads/dukaan-app/dukaan-app/package-lock.json
 
       - uses: actions/setup-java@v4
         with:
@@ -34,9 +34,9 @@ jobs:
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
-        working-directory: dukaan-app-main/Downloads/dukaan-app/dukaan-app/android
+        working-directory: Downloads/dukaan-app/dukaan-app/android
 
       - uses: actions/upload-artifact@v4
         with:
           name: dukaan-ai-debug-apk
-          path: dukaan-app-main/Downloads/dukaan-app/dukaan-app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: Downloads/dukaan-app/dukaan-app/android/app/build/outputs/apk/debug/app-debug.apk
