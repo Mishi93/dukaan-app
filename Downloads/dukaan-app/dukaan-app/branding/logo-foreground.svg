@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+<g>
+  <!-- shopfront -->
+  <rect x="30" y="46" width="48" height="36" rx="4" fill="#ffffff"/>
+  <!-- awning: amber/white stripes with scalloped edge -->
+  <path d="M33.0 30 L43.5 30 L39.5 46 A7.25 7.25 0 0 1 25.0 46 Z" fill="#ffffff" stroke="#0f766e" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M43.5 30 L54.0 30 L54.0 46 A7.25 7.25 0 0 1 39.5 46 Z" fill="#fbbf24" stroke="#0f766e" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M54.0 30 L64.5 30 L68.5 46 A7.25 7.25 0 0 1 54.0 46 Z" fill="#ffffff" stroke="#0f766e" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M64.5 30 L75.0 30 L83.0 46 A7.25 7.25 0 0 1 68.5 46 Z" fill="#fbbf24" stroke="#0f766e" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- microphone: the "voice-first" part -->
+  <rect x="49" y="57" width="10" height="15" rx="5" fill="#0f766e"/>
+  <path d="M44 65 a10 10 0 0 0 20 0" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M54 75 V78 M49.5 78 H58.5" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
