@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android Release APK (64-bit)
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  apk:
+  release-apk:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -34,11 +34,17 @@ jobs:
       - run: npm run build
       - run: npx cap sync android
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug
+      - name: Build 64-bit release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease
         working-directory: Downloads/dukaan-app/dukaan-app/android
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dukaan-ai-debug-apk
-          path: Downloads/dukaan-app/dukaan-app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: dukaan-ai-arm64-release-apk
+          path: Downloads/dukaan-app/dukaan-app/android/app/build/outputs/apk/release/app-release.apk
