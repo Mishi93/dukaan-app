@@ -20,7 +20,7 @@ jobs:
           cache: npm
           cache-dependency-path: Downloads/dukaan-app/dukaan-app/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -35,16 +35,28 @@ jobs:
       - run: npx cap sync android
 
       - name: Build 64-bit release APK
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
         working-directory: Downloads/dukaan-app/dukaan-app/android
 
+      - name: Sign APK for direct installation
+        run: |
+          APK_DIR="app/build/outputs/apk/release"
+          UNSIGNED_APK="$APK_DIR/app-release-unsigned.apk"
+          SIGNED_APK="$APK_DIR/dukaan-ai-64bit-release.apk"
+
+          if [ -f "$UNSIGNED_APK" ]; then
+            keytool -genkey -v -keystore release-temp.jks -alias dukaan -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=DukaanAI,O=Dukaan,C=PK"
+            ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign | sort -V | tail -n 1)
+            APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+            "$ZIPALIGN" -v -p 4 "$UNSIGNED_APK" "$APK_DIR/aligned.apk"
+            "$APKSIGNER" sign --ks release-temp.jks --ks-pass pass:android --key-pass pass:android --out "$SIGNED_APK" "$APK_DIR/aligned.apk"
+            rm -f "$UNSIGNED_APK" "$APK_DIR/aligned.apk" release-temp.jks
+          fi
+        working-directory: Downloads/dukaan-app/dukaan-app/android
+
       - uses: actions/upload-artifact@v4
         with:
           name: dukaan-ai-arm64-release-apk
-          path: Downloads/dukaan-app/dukaan-app/android/app/build/outputs/apk/release/app-release.apk
+          path: Downloads/dukaan-app/dukaan-app/android/app/build/outputs/apk/release/*.apk
